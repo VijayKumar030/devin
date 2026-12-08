@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/VijayKumar030/devin/schemas/stage-graph.schema.json",
+  "title": "AI-DLC Stage Graph",
+  "description": "Output of `graph_gate_runner.py graph` — one entry per stage definition.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["slug", "name", "phase", "lead_agent", "requires_stage", "produces", "consumes", "sensors"],
+    "properties": {
+      "slug": {"type": "string"},
+      "name": {"type": "string"},
+      "phase": {"type": "string", "enum": ["initialization", "ideation", "inception", "construction", "operation"]},
+      "path": {"type": "string"},
+      "lead_agent": {"type": "string"},
+      "support_agents": {"type": "array", "items": {"type": "string"}},
+      "reviewer": {"type": ["string", "null"]},
+      "mode": {"type": "string"},
+      "execution": {"type": "string"},
+      "condition": {"type": "string"},
+      "requires_stage": {"type": "array", "items": {"type": "string"}},
+      "consumes": {"type": "array"},
+      "produces": {"type": "array", "items": {"type": "string"}},
+      "sensors": {"type": "array", "items": {"type": "string"}},
+      "scopes": {"type": "array", "items": {"type": "string"}},
+      "summary_confirmation": {"type": "string"}
+    }
+  }
+}

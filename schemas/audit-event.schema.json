@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/VijayKumar030/devin/schemas/audit-event.schema.json",
+  "title": "AI-DLC Audit Event",
+  "description": "One line of <workspace>/aidlc/audit.jsonl written by scripts/audit_logger.py",
+  "type": "object",
+  "required": ["seq", "ts", "event", "data"],
+  "additionalProperties": false,
+  "properties": {
+    "seq": {"type": "integer", "minimum": 1},
+    "ts": {"type": "string", "description": "ISO-8601 UTC timestamp"},
+    "event": {
+      "type": "string",
+      "enum": [
+        "run_start", "run_end", "run_pause", "run_resume", "run_recover",
+        "stage_start", "stage_complete", "stage_fail", "stage_skip",
+        "agent_invocation", "artifact_produced", "artifact_consumed",
+        "sensor_result", "gate_blocked", "gate_approved", "gate_rejected",
+        "gate_override", "checkpoint", "extension_event"
+      ]
+    },
+    "run_id": {"type": ["string", "null"]},
+    "stage": {"type": ["string", "null"]},
+    "agent": {"type": ["string", "null"]},
+    "actor": {"type": "string"},
+    "data": {"type": "object"}
+  }
+}

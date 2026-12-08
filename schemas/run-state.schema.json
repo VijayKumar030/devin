@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/VijayKumar030/devin/schemas/run-state.schema.json",
+  "title": "AI-DLC Run State",
+  "description": "State persisted by scripts/state_manager.py at <workspace>/aidlc/run-state.json",
+  "type": "object",
+  "required": ["run_id", "mode", "status", "completed_stages", "created_at", "updated_at"],
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {"type": "string", "minLength": 1},
+    "mode": {"type": "string", "enum": ["full_33_stage", "small_cr", "direct_agent"]},
+    "status": {"type": "string", "enum": ["running", "paused", "blocked_at_gate", "completed", "failed"]},
+    "current_stage": {"type": ["string", "null"]},
+    "completed_stages": {
+      "type": "array",
+      "items": {"type": "string"},
+      "uniqueItems": true
+    },
+    "skipped_stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["stage", "reason", "at"],
+        "properties": {
+          "stage": {"type": "string"},
+          "reason": {"type": "string"},
+          "at": {"type": "string"}
+        }
+      }
+    },
+    "artifacts_produced": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {"type": "string"}
+      }
+    },
+    "artifacts_consumed": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {"type": "string"}
+      }
+    },
+    "gate_approvals": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["decision", "approver", "at"],
+        "properties": {
+          "decision": {"type": "string", "enum": ["approved", "rejected", "override"]},
+          "approver": {"type": "string"},
+          "reason": {"type": ["string", "null"]},
+          "at": {"type": "string"}
+        }
+      }
+    },
+    "checkpoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["at", "note"],
+        "properties": {
+          "at": {"type": "string"},
+          "note": {"type": "string"},
+          "stage": {"type": ["string", "null"]},
+          "completed": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "scope": {"type": ["string", "null"]},
+    "error": {"type": ["string", "null"]},
+    "created_at": {"type": "string"},
+    "updated_at": {"type": "string"}
+  }
+}

@@ -1,0 +1,6 @@
+agent_debug.log
+__pycache__/
+*.pyc
+.pytest_cache/
+aidlc/
+*.tmp
