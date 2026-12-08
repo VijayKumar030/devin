@@ -12,9 +12,9 @@ approval gates and an append-only audit trail.
 ```
 .devin-plugin/plugin.json   Plugin manifest ("skills": "./skills", "agents": "./agents")
 agents/                     14 AI-DLC agent definitions (aidlc-*.md), byte-identical copies
-aidlc-source/                Full AI-DLC source: core/{agents,
-                            aidlc-common(stages+protocols), sensors, scopes,
-                            knowledge, memory, templates, tools, hooks, skills}
+aidlc-source/                AI-DLC source (trimmed to runtime-relevant assets):
+                            core/{aidlc-common(stages+protocols), sensors,
+                            scopes, knowledge, memory, templates}
 rules/aidlc-routing.md      Intent/command → stage → agent routing table
 skills/
   aidlc/SKILL.md            Conductor: /aidlc and /aidlc-plugin:aidlc
@@ -33,7 +33,10 @@ tests/                      unittest/pytest suite (48 tests)
 
 `agents/` and `aidlc-source/` are **read-only reference material**. Nothing in
 this plugin modifies them; all run outputs go to the target project's
-`aidlc/` directory.
+`aidlc/` directory. The upstream Bun engine (`core/tools/`), other-harness
+hook adapters (`core/hooks/`), upstream harness skills (`core/skills/`) and
+the duplicate in-source agent copies (`core/agents/`) are intentionally not
+shipped — the plugin's `scripts/` cover state, gates, sensors and audit.
 
 ## Slash commands
 

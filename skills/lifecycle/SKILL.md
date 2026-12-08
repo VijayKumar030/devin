@@ -56,9 +56,9 @@ Step 4b) exactly:
 6. **Phase boundaries.** Run `stage-protocol-governance.md` §13 at each phase
    transition.
 7. **Bookkeeping.** State lives in `<project>/aidlc/run-state.json`; the audit
-   trail in `<project>/aidlc/audit.jsonl` is append-only. The Bun engine under
-   `aidlc-source/core/tools/` is optional — the Python scripts cover state,
-   gates, sensors and audit.
+   trail in `<project>/aidlc/audit.jsonl` is append-only. The upstream Bun
+   engine is not shipped — the Python scripts cover state, gates, sensors and
+   audit.
 8. **Knowledge/context stages.** Include the knowledge and memory stages the
    stage files call for — do not bypass `practices-discovery`,
    `domain-design`, `nfr-*`, `observability-setup`, or any other stage because
