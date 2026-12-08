@@ -28,7 +28,6 @@ scripts/
   audit_logger.py           Append-only JSONL audit trail
   adk_extension_host.py     Plug-and-play hook host for future ADK capabilities
 schemas/                    JSON Schemas: run-state, audit-event, stage-graph
-tests/                      unittest/pytest suite (48 tests)
 ```
 
 `agents/` and `aidlc-source/` are **read-only reference material**. Nothing in
@@ -143,12 +142,12 @@ python $P/adk_extension_host.py --plugin-root . --workspace <proj> list
 4. `agents/` and `aidlc-source/` are immutable — report a missing file path
    rather than guessing its content.
 
-## Tests
+## Verification
 
 ```bash
-python -m pytest tests/ -q
+python scripts/graph_gate_runner.py --plugin-root . --workspace <proj> validate-graph
+python -m py_compile scripts/*.py
 ```
 
-48 tests covering state transitions, audit integrity, frontmatter parsing,
-stage-graph integrity against the real 33-stage source, prerequisite/sensor/
-gate enforcement, and the extension host.
+`validate-graph` confirms all 33 stages load and every `requires_stage`
+reference resolves.
